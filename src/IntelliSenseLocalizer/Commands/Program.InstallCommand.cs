@@ -513,6 +513,11 @@ internal partial class Program
             RunAsAdminUtil.TryReRunAsAdmin(ex);
             return;
         }
+        catch (IOException ex) when (ex.Message.Contains("denied", StringComparison.OrdinalIgnoreCase))
+        {
+            RunAsAdminUtil.TryReRunAsAdmin(ex);
+            return;
+        }
     }
 
     private static bool PathAuthorityCheck(string targetPath)
@@ -528,6 +533,11 @@ internal partial class Program
             return false;
         }
         catch (UnauthorizedAccessException ex)
+        {
+            RunAsAdminUtil.TryReRunAsAdmin(ex);
+            return true;
+        }
+        catch (IOException ex) when (ex.Message.Contains("denied", StringComparison.OrdinalIgnoreCase))
         {
             RunAsAdminUtil.TryReRunAsAdmin(ex);
             return true;

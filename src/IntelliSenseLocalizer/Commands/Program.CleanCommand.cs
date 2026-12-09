@@ -49,6 +49,11 @@ internal partial class Program
             RunAsAdminUtil.TryReRunAsAdmin(ex);
             return;
         }
+        catch (IOException ex) when (ex.Message.Contains("denied", StringComparison.OrdinalIgnoreCase))
+        {
+            RunAsAdminUtil.TryReRunAsAdmin(ex);
+            return;
+        }
     }
 
     private static bool IsLocaleRefOnly(ApplicationPackVersionDescriptor versionDescriptor)

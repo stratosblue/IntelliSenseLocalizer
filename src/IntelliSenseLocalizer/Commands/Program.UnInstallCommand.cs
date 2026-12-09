@@ -86,6 +86,11 @@ internal partial class Program
             RunAsAdminUtil.TryReRunAsAdmin(ex);
             return;
         }
+        catch (IOException ex) when (ex.Message.Contains("denied", StringComparison.OrdinalIgnoreCase))
+        {
+            RunAsAdminUtil.TryReRunAsAdmin(ex);
+            return;
+        }
         Console.WriteLine($"UnInstall Done. {count} item deleted.");
 
         try
